@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Quiz Application</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #74ABE2, #5563DE);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .quiz-container {
+      background-color: white;
+      width: 90%;
+      max-width: 500px;
+      border-radius: 10px;
+      padding: 20px 30px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+
+    .quiz-header {
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 22px;
+      color: #333;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+    }
+
+    label {
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button {
+      background-color: #5563DE;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #3944B3;
+    }
+
+    .score {
+      text-align: center;
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="quiz-container" id="quiz">
+    <div class="quiz-header">
+      <h2 id="question">Question text</h2>
+      <ul>
+        <li>
+          <input type="radio" name="answer" id="a" class="answer" />
+          <label for="a" id="a_text">Answer</label>
+        </li>
+        <li>
+          <input type="radio" name="answer" id="b" class="answer" />
+          <label for="b" id="b_text">Answer</label>
+        </li>
+        <li>
+          <input type="radio" name="answer" id="c" class="answer" />
+          <label for="c" id="c_text">Answer</label>
+        </li>
+        <li>
+          <input type="radio" name="answer" id="d" class="answer" />
+          <label for="d" id="d_text">Answer</label>
+        </li>
+      </ul>
+    </div>
+    <button id="submit">Submit</button>
+  </div>
+
+  <script>
+    const quizData = [
+      {
+        question: "What does HTML stand for?",
+        a: "Hyper Text Markup Language",
+        b: "Home Tool Markup Language",
+        c: "Hyperlinks and Text Markup Language",
+        d: "Hyper Transfer Markup Language",
+        correct: "a",
+      },
+      {
+        question: "Which language is used for styling web pages?",
+        a: "HTML",
+        b: "CSS",
+        c: "Python",
+        d: "Java",
+        correct: "b",
+      },
+      {
+        question: "Which is not a JavaScript Framework?",
+        a: "React",
+        b: "Angular",
+        c: "Vue",
+        d: "Django",
+        correct: "d",
+      },
+      {
+        question: "Which tag is used to define an internal style sheet?",
+        a: "<style>",
+        b: "<css>",
+        c: "<script>",
+        d: "<link>",
+        correct: "a",
+      },
+      {
+        question: "Which HTML attribute is used to define inline styles?",
+        a: "font",
+        b: "class",
+        c: "style",
+        d: "styles",
+        correct: "c",
+      }
+    ];
+
+    const quiz = document.getElementById("quiz");
+    const answerEls = document.querySelectorAll(".answer");
+    const questionEl = document.getElementById("question");
+    const a_text = document.getElementById("a_text");
+    const b_text = document.getElementById("b_text");
+    const c_text = document.getElementById("c_text");
+    const d_text = document.getElementById("d_text");
+    const submitBtn = document.getElementById("submit");
+
+    let currentQuiz = 0;
+    let score = 0;
+
+    loadQuiz();
+
+    function loadQuiz() {
+      deselectAnswers();
+      const currentQuizData = quizData[currentQuiz];
+      questionEl.innerText = currentQuizData.question;
+      a_text.innerText = currentQuizData.a;
+      b_text.innerText = currentQuizData.b;
+      c_text.innerText = currentQuizData.c;
+      d_text.innerText = currentQuizData.d;
+    }
+
+    function getSelected() {
+      let answer;
+      answerEls.forEach(el => {
+        if (el.checked) answer = el.id;
+      });
+      return answer;
+    }
+
+    function deselectAnswers() {
+      answerEls.forEach(el => el.checked = false);
+    }
+
+    submitBtn.addEventListener("click", () => {
+      const answer = getSelected();
+      if (answer) {
+        if (answer === quizData[currentQuiz].correct) score++;
+        currentQuiz++;
+        if (currentQuiz < quizData.length) {
+          loadQuiz();
+        } else {
+          quiz.innerHTML = `
+            <h2 class="score">You answered ${score}/${quizData.length} questions correctly 🎉</h2>
+            <button onclick="location.reload()">Restart Quiz</button>
+          `;
+        }
+      } else {
+        alert("Please select an answer before continuing!");
+      }
+    });
+  </script>
+
+</body>
+</html>
